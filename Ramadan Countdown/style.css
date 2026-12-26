@@ -1,0 +1,240 @@
+:root {
+    --night: #0b2a3c;
+    --deep: #06141f;
+    --gold: #f2c14e;
+    --cream: #fff6dc;
+    --teal: #14575c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    font-family: Nunito, sans-serif;
+    color: var(--cream);
+    text-align: center;
+    background: linear-gradient(180deg, var(--deep), var(--night) 60%, var(--teal));
+    overflow-x: hidden;
+    padding: 150px 16px 32px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .6;
+    background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 70px, var(--gold), transparent);
+    background-size: 190px 190px;
+}
+
+.lanterns {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.lantern {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: var(--len);
+    background: var(--gold);
+    transform-origin: top;
+    animation: swing 4s ease-in-out infinite alternate;
+}
+
+.lantern::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: -10px;
+    width: 22px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 12px 12px 0 0;
+}
+
+.lantern::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 8px);
+    left: -15px;
+    width: 32px;
+    height: 44px;
+    border: 3px solid var(--gold);
+    border-radius: 40% 40% 50% 50%;
+    background: radial-gradient(circle, #fff3b0, #e8892b 75%);
+    box-shadow: 0 0 28px #f2a93b;
+}
+
+.l1 {
+    left: 8%;
+    --len: 70px;
+}
+
+.l2 {
+    left: 22%;
+    --len: 35px;
+    animation-delay: -2s;
+}
+
+.l3 {
+    right: 22%;
+    --len: 45px;
+    animation-delay: -1s;
+}
+
+.l4 {
+    right: 8%;
+    --len: 80px;
+    animation-delay: -3s;
+}
+
+@keyframes swing {
+    from {
+        transform: rotate(-4deg);
+    }
+
+    to {
+        transform: rotate(4deg);
+    }
+}
+
+main {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+}
+
+.moon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    box-shadow: inset -22px 8px 0 0 var(--gold);
+    transform: rotate(-20deg);
+    filter: drop-shadow(0 0 14px rgba(242, 193, 78, .7));
+}
+
+h1,
+h2 {
+    font-family: "El Messiri", serif;
+    color: var(--gold);
+}
+
+h1 {
+    font-size: clamp(1.8rem, 6vw, 3rem);
+}
+
+#subtitle {
+    margin: 6px 0 28px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+
+.arch {
+    padding: 28px 4px 16px;
+    border: 2px solid var(--gold);
+    border-radius: 100px 100px 12px 12px;
+    background: rgba(6, 20, 31, .55);
+}
+
+.arch strong {
+    display: block;
+    font: 700 clamp(2rem, 5vw, 2.8rem) "El Messiri", serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.arch span {
+    font-size: .9rem;
+}
+
+#mubarak {
+    padding: 24px 0;
+}
+
+#mubarak h2 {
+    font-size: clamp(2.6rem, 11vw, 5rem);
+    text-shadow: 0 0 24px rgba(242, 193, 78, .6);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+input,
+button {
+    font: inherit;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--gold);
+}
+
+input {
+    background: var(--cream);
+    color: var(--deep);
+    margin-left: 6px;
+}
+
+button {
+    background: transparent;
+    color: var(--cream);
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--gold);
+    color: var(--deep);
+}
+
+:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+.note {
+    margin-top: 14px;
+    font-size: .85rem;
+    opacity: .8;
+}
+
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .l2,
+    .l3 {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lantern {
+        animation: none;
+    }
+}

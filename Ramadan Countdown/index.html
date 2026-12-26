@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ramadan Countdown</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="lanterns" aria-hidden="true">
+        <span class="lantern l1"></span><span class="lantern l2"></span>
+        <span class="lantern l3"></span><span class="lantern l4"></span>
+    </div>
+
+    <main>
+        <div class="moon" aria-hidden="true"></div>
+        <h1 id="title">Counting down to Ramadan</h1>
+        <p id="subtitle"></p>
+
+        <section id="countdown" class="grid" aria-label="Time left until Ramadan">
+            <div class="arch"><strong id="months">0</strong><span>Months</span></div>
+            <div class="arch"><strong id="weeks">0</strong><span>Weeks</span></div>
+            <div class="arch"><strong id="days">0</strong><span>Days</span></div>
+            <div class="arch"><strong id="hours">0</strong><span>Hours</span></div>
+            <div class="arch"><strong id="minutes">0</strong><span>Minutes</span></div>
+            <div class="arch"><strong id="seconds">0</strong><span>Seconds</span></div>
+        </section>
+
+        <section id="mubarak" hidden>
+            <h2>Ramadan Mubarak</h2>
+            <p>May this month bring you peace and blessings.</p>
+        </section>
+
+        <div class="controls">
+            <label>First fast date <input type="date" id="dateInput"></label>
+            <button id="preview" type="button">Preview Ramadan message</button>
+        </div>
+        <p class="note">Dates are estimates and depend on moon sighting.</p>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
